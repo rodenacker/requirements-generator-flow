@@ -117,6 +117,14 @@
   .step.opt { border: 1.5px dashed var(--ink-faint); color: var(--ink-soft); }
   .step:hover, .step:focus-visible { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
   .step-arrow { flex: none; color: var(--ink-faint); }
+  .path .path-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+  .path .path-note.first {
+    margin: 0 0 10px;
+    padding: 6px 10px;
+    border-left: 3px solid var(--path);
+    background: var(--paper);
+    color: var(--ink);
+  }
   .paths-legend {
     margin-bottom: 12px;
     display: flex;
@@ -265,6 +273,7 @@
     font-size: 13px;
     color: var(--ink);
   }
+  .card .field-body ol { margin: 0; padding-left: 18px; }
   .card .field-body code,
   .handoff td code {
     background: var(--rule-soft);
@@ -575,6 +584,13 @@
     <h3>Requirements (full)</h3>
     <p class="when">Every engagement step, in order — pick up only the optional ones your engagement needs (hover a box to see when)</p>
     <div class="path-flow wrap"><a class="step req" href="#intake" title="Drop source materials into the documentation&#10;folder">documentation/</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#input-reviews" title="Use one of the available methodologies to find&#10;problems, gaps, ambiguities, etc. in the source&#10;materials.&#10;Use when the inputs may be weak">/review-inputs</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#resolve-review" title="Answer questions to resolve the issues found in a&#10;review.&#10;Use when a review found issues you want to settle">/resolve-review</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#input-analyses" title="Enrich your understanding of the source materials&#10;by applying established methodologies.&#10;Use when you want to understand the domain more&#10;deeply">/analyse-inputs</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#generate-prd" title="Generate a definition of the product&#39;s&#10;purpose, features, functionality, and behaviour&#10;from source documents.&#10;Use when stakeholders need the “why”">/generate-prd</a><span class="step-arrow" aria-hidden="true">→</span><a class="step req" href="#requirements" title="Generate a formal record that outlines what a&#10;product, system, or project must achieve and how&#10;it should function for prototyping purposes">/requirements</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#req-reviews" title="Use one of the available methodologies to find&#10;problems, gaps, ambiguities, etc. in the&#10;requirement document.&#10;Use when the spec may be weak">/review-requirement</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#resolve-review" title="Answer questions to resolve the issues found in a&#10;review.&#10;Use when a review found issues you want to settle">/resolve-review</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#req-analyses" title="Enrich your understanding of the requirement by&#10;applying established methodologies.&#10;Use when you want a deeper look at the finished&#10;spec">/analyse-requirement</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#amend-requirements" title="Record your own changes to a finished requirement&#10;document without redrafting it.&#10;Use when you already know what to change">/amend-requirements</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#wireframe" title="Generate low-fidelity visual skeletal blueprints&#10;of the application interfaces to establish layouts&#10;and functionality.&#10;Use when you want to show the client screen&#10;layouts">/wireframe</a><span class="step-arrow" aria-hidden="true">→</span><a class="step opt" href="#prototype" title="Generate high-fidelity fully interactive&#10;interfaces to demonstrate system behaviours and&#10;navigation flow without a backend.&#10;Use when you want the client to click through the&#10;screens">/prototype</a><span class="step-arrow" aria-hidden="true">→</span><a class="step req" href="#export-requirements" title="Export the requirements document as a final&#10;version for development purposes">/export-requirements</a></div>
+  </div>
+  <div class="path" style="--path: #7547ad;">
+    <h3>Next phase</h3>
+    <p class="when">You delivered a version and the client wants more — a v2, a v3 or an extra module</p>
+    <p class="path-note first"><strong>First:</strong> clone a new <code>requirements-generator</code> into its own folder, and run every step below there. Do this for each new phase.</p>
+    <div class="path-flow wrap"><a class="step req" href="#extend-requirements" title="Import the delivered version, its design system&#10;and its screens into this new clone.&#10;Run once per phase, before anything else here">/extend-requirements</a><span class="step-arrow" aria-hidden="true">→</span><a class="step req" href="#intake" title="Drop in only the new phase&#39;s material.&#10;Leave the old project&#39;s files out">documentation/</a><span class="step-arrow" aria-hidden="true">→</span><a class="step req" href="#requirements" title="Compare the new material with the delivered&#10;version and write only what is new or changed">/requirements</a><span class="step-arrow" aria-hidden="true">→</span><a class="step req" href="#export-requirements" title="Export the new phase. Developers read it together&#10;with the version they already built">/export-requirements</a></div>
+    <p class="path-note">Optional steps such as <code>/amend-requirements</code>, <code>/wireframe</code> and <code>/prototype</code> work here as usual.</p>
   </div>
   <div class="path" style="--path: #1a8f63;">
     <h3>Design system</h3>
@@ -1456,8 +1472,29 @@
   </div>
 </details>
 
+<!-- 3k — /extend-requirements -->
+<details class="acc base" id="extend-requirements">
+  <summary>
+    <div class="head-left">
+      <span class="head-cmd">/extend-requirements</span>
+      <span class="head-role">Base · next phase · once per phase, in a new clone</span>
+    </div>
+    <a class="back-link" href="#paths">↑ Back to paths</a>
+  </summary>
+  <div class="acc-body">
+    <div class="card base solo">
+      <h4>/extend-requirements</h4>
+      <div class="role">Delivered version → starting point for the next phase</div>
+      <div class="field"><span class="field-label">Inputs</span><div class="field-body">The path to the previous version's folder.</div></div>
+      <div class="field"><span class="field-label">When to use</span><div class="field-body">You delivered a version and the client wants a new phase or an extra module.</div></div>
+      <div class="field"><span class="field-label">Delivers</span><div class="field-body">A requirements document that defines the new version or extra module: only the changes and additions. <code>/requirements</code> writes it in step 4.</div></div>
+      <div class="field"><span class="field-label">How to use</span><div class="field-body"><ol><li>Run it in a new clone of <code>requirements-generator</code> and paste the path.</li><li>Confirm the phase number.</li><li>Put only the new material into <code>documentation/</code>.</li><li>Run <code>/requirements</code>.</li></ol></div></div>
+    </div>
+  </div>
+</details>
+
 <footer>
-  <p>Last updated 2026-10-16 · See <a href="./CLAUDE.md">CLAUDE.md</a> for the full project contract · Future-status methodologies omitted; promotions land via PR.</p>
+  <p>Last updated 2026-12-29 · See <a href="./CLAUDE.md">CLAUDE.md</a> for the full project contract · Future-status methodologies omitted; promotions land via PR.</p>
 </footer>
 
 </div>
